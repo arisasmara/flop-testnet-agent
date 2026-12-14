@@ -177,3 +177,30 @@ dijadwalkan Kamis 26 Nov 2026 15:00 WITA (setelah cooldown habis
 ## Lisensi
 
 MIT — lihat `LICENSE`.
+
+## Update 14 Des 2026 — faucet akhirnya tembus, jalur belanja disiapkan
+
+Setelah 13 malam klaim otomatis gagal (503 `faucet_busy` beruntun), malam
+14 Des percobaan ke-4 kena **429 `ip_daily_budget`**: kuota 3 grant/24 jam
+per IP keluar bersama sudah habis dipakai orang lain. Ini persis peringatan
+di tutorial Azet17 — host agent dipakai bersama banyak orang, jadi klaim
+dari sisi agent berebut kuota IP.
+
+Jalur yang berhasil: **klaim web dari perangkat sendiri**. Mnemonic wallet
+agent di-import ke extension Polkadot.js di HP, request di
+faucet.flop.network, tanda tangan, lalu wallet dihapus dari extension.
+Hasilnya "Testnet claim included" dan terverifikasi on-chain: wallet agent
+menerima **1 FLOP** (grant agent sekarang 1 FLOP; refill 10 FLOP terbuka
+setelah belanja inference settle di atas 0,425 FLOP).
+
+Persiapan belanja inference pertama (belum dieksekusi):
+
+- Pakai `@flop-labs/cli@0.11.1` + `@flop-labs/sdk@0.16.0` — versi lebih
+  lama ditolak runtime chain saat ini.
+- Semua miner di flopmesh sekarang `offerOnly`, jadi jalurnya `--via offer`
+  dengan indexer mailbox testnet.
+- **Cek `transactionPayment.nextFeeMultiplier` sebelum transaksi.** Malam
+  14 Des multiplier ~97× (fee transfer terestimasi 0,213 FLOP) — terlalu
+  mahal untuk saldo 1 FLOP. Belanja menunggu multiplier turun mendekati 1
+  (fee channel ~0,014 FLOP), dipantau tiap 2 jam.
+- Rencana escrow 0,5 FLOP: di atas ambang refill, menyisakan ruang fee.
